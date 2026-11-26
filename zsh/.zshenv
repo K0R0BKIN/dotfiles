@@ -1,4 +1,4 @@
-typeset -U path
+typeset -U PATH path
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
@@ -8,10 +8,5 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export EDITOR='vim'
 
 # pnpm
-export PNPM_HOME="/Users/nikita/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-export PATH="$HOME/.local/bin:$PATH"
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"

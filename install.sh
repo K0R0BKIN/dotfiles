@@ -1,5 +1,6 @@
 #!/bin/zsh
 set -e
+set -o pipefail
 
 DOTFILES="$HOME/dotfiles"
 
@@ -17,6 +18,7 @@ brew bundle --global
 
 eval "$(fnm env)"
 fnm install --lts
+curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -
 
 gh auth status &>/dev/null || gh auth login
 
